@@ -1,0 +1,50 @@
+{
+  "conditions": [
+    {
+      "name": "unlockHardMode",
+      "mode": "RisingEdge",
+      "once": false,
+      "desc": "Cond_Desc_UnlockHardMode",
+      "root": { "type": "PlayerLevelReached", "params": { "min": 3 } }
+    },
+    {
+      "name": "levelUpAndHit",
+      "mode": "RisingEdge",
+      "once": false,
+      "desc": "Cond_Desc_LevelUpAndHit",
+      "root": {
+        "op": "and",
+        "children": [
+          { "type": "PlayerLevelReached", "params": { "min": 2 } },
+          { "type": "CombatDamageLanded" }
+        ]
+      }
+    },
+    {
+      "name": "highLevelOrCombo",
+      "mode": "RisingEdge",
+      "once": false,
+      "desc": "Cond_Desc_HighLevelOrCombo",
+      "root": {
+        "op": "or",
+        "children": [
+          { "type": "PlayerLevelReached", "params": { "min": 10 } },
+          {
+            "op": "and",
+            "children": [
+              { "type": "PlayerLevelReached", "params": { "min": 2 } },
+              { "type": "CombatDamageLanded" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "finishTutorialQuest",
+      "mode": "RisingEdge",
+      "once": true,
+      "desc": "Cond_Desc_FinishTutorialQuest",
+      "root": { "type": "QuestCompleted", "params": { "questId": 1001 } }
+    }
+  ]
+}
